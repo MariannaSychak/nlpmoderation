@@ -1,0 +1,18 @@
+{
+  "f1_any_toxic": 0.9296296296296296,
+  "precision_any_toxic": 0.9881889763779528,
+  "recall_any_toxic": 0.8776223776223776,
+  "roc_auc_any_toxic": 0.9729265489755,
+  "warn_threshold": 0.45000000000000007,
+  "block_threshold": 0.851,
+  "confusion_matrix_any_toxic": [
+    [
+      283,
+      3
+    ],
+    [
+      35,
+      251
+    ]
+  ]
+}

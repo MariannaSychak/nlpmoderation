@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>In-Game Chat Moderation Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Server sidebar">
+        <div class="brand">
+          Squad Voice + Text
+          <span>Automated NLP-Based Moderation</span>
+        </div>
+        <div class="channel">
+          <strong># ranked-queue</strong>
+          <div class="player-list" id="player-list">
+            <div class="player">
+              <span class="dot"></span>
+              <div>
+                Astra <small>support</small>
+              </div>
+            </div>
+            <div class="player">
+              <span class="dot"></span>
+              <div>
+                Kairo <small>duelist</small>
+              </div>
+            </div>
+            <div class="player">
+              <span class="dot"></span>
+              <div>
+                Nova <small>igl</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="channel">
+          <strong>How it works</strong>
+          <div style="margin-top: 8px; line-height: 1.45; font-size: 12px; color: #b5bac1">
+            Модель LightGBM навчається на <code>data/train.csv</code> і розпізнає токсичність нових повідомлень за патернами (а не тільки exact-збіг). Без <code>train.csv</code> сервер не стартує. Після заміни файлу видаліть <code>artifacts/</code> або встановіть <code>FORCE_RETRAIN=1</code>. Голос: Whisper, та сама модерація.
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <h1># ranked-queue · moderation preview</h1>
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+            <div class="pill" id="session-strikes">Попередження: 0 / 3</div>
+            <div class="pill">TF-IDF · LightGBM · Whisper</div>
+          </div>
+        </header>
+
+        <section class="chat" id="chat" aria-live="polite" aria-relevant="additions"></section>
+
+        <footer class="composer">
+          <form id="composer-form" class="composer-inner" autocomplete="off">
+            <input
+              id="message-input"
+              class="input"
+              type="text"
+              maxlength="2000"
+              placeholder="Message #ranked-queue"
+              aria-label="Chat message"
+            />
+            <button id="mic-btn" type="button" class="btn secondary" title="Start/stop live microphone recording">
+              Rec
+            </button>
+            <button id="upload-btn" type="button" class="btn secondary" title="Upload audio file">Upload</button>
+            <input id="audio-file" class="hidden-file" type="file" accept="audio/*,.webm,.wav,.mp3,.ogg,.m4a" />
+            <button id="send-btn" class="btn" type="submit">Send</button>
+          </form>
+          <div class="hint">
+            Tip: use <kbd>Enter</kbd> to send. <code>Rec</code> starts/stops live microphone capture, then audio is sent to <code>/voice</code>. <code>Upload</code> sends a file.
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <div id="toast-layer" class="toast-layer" role="dialog" aria-modal="true">
+      <div class="toast">
+        <h3 id="toast-title">Moderation</h3>
+        <p id="toast-body"></p>
+        <div class="toast-actions">
+          <button id="toast-ok" class="btn" type="button">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
